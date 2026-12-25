@@ -25,3 +25,5 @@
 
 ## 自动构建
 推送到 `main`、推送 `v*` 标签、提交 PR 时，GitHub Actions 会运行测试并打包；也可在 Actions 页面选择 build 后点 “Run workflow” 手动触发。产物在对应运行记录的 Artifacts 中，名为 `vsix`（下载后是 zip，解压得到 `.vsix`）。
+
+发布 Release 时会自动把 `.vsix` 附到 Assets。给已有的 Release 补传：Actions → build → “Run workflow”，在 tag 中填标签名。
