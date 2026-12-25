@@ -22,3 +22,6 @@
 ## 安装
     npx @vscode/vsce package
     code --install-extension c-func-comment-0.1.0.vsix
+
+## 自动构建
+推送到 `main`、推送 `v*` 标签、提交 PR 时，GitHub Actions 会运行测试并打包；也可在 Actions 页面选择 build 后点 “Run workflow” 手动触发。产物在对应运行记录的 Artifacts 中，名为 `vsix`（下载后是 zip，解压得到 `.vsix`）。
