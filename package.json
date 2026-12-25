@@ -1,0 +1,43 @@
+{
+  "name": "c-func-comment",
+  "displayName": "C 函数注释生成",
+  "description": "为 C 函数生成内核风格的中文注释",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "GPL-2.0",
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Snippets"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:c", "onLanguage:cpp"],
+  "contributes": {
+    "commands": [
+      { "command": "cFuncComment.insert", "title": "生成函数注释", "category": "C" }
+    ],
+    "keybindings": [
+      { "command": "cFuncComment.insert", "key": "ctrl+alt+d", "mac": "cmd+alt+d", "when": "editorTextFocus && editorLangId =~ /^(c|cpp)$/" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "cFuncComment.insert", "when": "editorLangId =~ /^(c|cpp)$/", "group": "1_modification" }
+      ]
+    },
+    "configuration": {
+      "title": "C 函数注释生成",
+      "properties": {
+        "cFuncComment.style": {
+          "type": "string",
+          "enum": ["/*", "/**"],
+          "default": "/*",
+          "description": "/* 为普通块注释；/** 为 kernel-doc 格式"
+        },
+        "cFuncComment.constraints": {
+          "type": "string",
+          "enum": ["always", "detected", "never"],
+          "default": "always",
+          "description": "调用限制段落：总是生成、仅在推断出限制时生成、不生成"
+        }
+      }
+    }
+  },
+  "scripts": { "test": "node --test" }
+}
